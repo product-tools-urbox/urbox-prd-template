@@ -1,0 +1,5 @@
+# File máy tự sinh, không đưa vào kho PRD (từ R661).
+# macOS: Finder tạo .DS_Store trong mỗi thư mục đã mở; Windows: Thumbs.db, desktop.ini.
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,25 @@
+# Tự tạo tag và GitHub Release cho PRD mỗi khi nhánh main nhận một bản mới (bộ chung, từ R634).
+# PO chỉ cần đưa file PRD có số version ở cuối tên vào thư mục tính năng rồi Commit; không phải tạo tag.
+# Product Design bấm Watch › Custom › Releases trên repo để nhận email mỗi bản PRD mới.
+name: prd-release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Phát hành PRD bản mới
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/prd-release.sh
