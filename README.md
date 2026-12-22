@@ -6,7 +6,7 @@ Kho bàn giao thiết kế cho Engineer là kho riêng của Product Design. Kh�
 
 ## Đẩy một bản PRD mới: 3 bước, khoảng một phút
 
-1. **Đặt tên file có số version ở cuối**: `PRD-ten-tinh-nang-v1.27.md`. Quy tắc: `<tên>-v<số version>.<đuôi file>`. Ưu tiên file Markdown `.md` vì so được từng dòng giữa hai bản; các dạng khác xem mục "Định dạng file" bên dưới.
+1. **Đặt tên file có số version ở cuối**: `PRD-ten-tinh-nang-v1.27.md`. Quy tắc: `<tên>-v<số version>.<đuôi file>`. Ưu tiên file Markdown `.md` vì so được từng dòng giữa hai bản; các dạng khác xem mục "Định dạng file" bên dưới. Đổi tên file trên máy trước khi tải lên: dòng tiêu đề ở khung Commit changes chỉ là ghi chú của lần đẩy, không đổi tên file.
 2. **Đưa file vào thư mục của tính năng**. Trên github.com: mở thư mục (ví dụ `ten-tinh-nang/`) › **Add file** › **Upload files** › kéo file vào. Tính năng chưa có thư mục: ở trang đầu của kho bấm **Add file** › **Upload files** rồi kéo **cả thư mục** đã đặt đúng tên (ví dụ thư mục `ten-tinh-nang` chứa file PRD), không kéo riêng file. File nằm ngoài thư mục tính năng thì không được phát hành. Ở khung **Commit changes**: dòng tiêu đề ghi `PRD Tên tính năng v1.27`; ô mô tả ghi một đến ba dòng điểm đổi so với bản trước (mã quyết định mới, mục đã sửa). Bấm **Commit changes**. Dùng GitHub Desktop cũng được: chép file vào thư mục, Commit, bấm Push origin.
 3. **Lấy dòng "PRD áp dụng"**. Đợi khoảng một phút, mở tab **Releases**: có Release mới tên `PRD ten-tinh-nang v1.27`. Trong Release có sẵn một dòng `PRD áp dụng: ten-tinh-nang v1.27 · <link>`. Chép dòng đó, dán vào đầu tài liệu Feedback của PO hoặc Câu hỏi gửi PO đang trao đổi với Product Design.
 
@@ -16,8 +16,31 @@ Xong ba bước là Product Design nhận email của GitHub và biết có bả
 
 Gửi Claude câu dưới đây. Claude đặt tên file đúng quy ước, chuyển PRD sang `.md` và soạn sẵn tiêu đề, mô tả điểm đổi cho bước 2. Bạn vẫn là người đưa file lên GitHub: Claude không có quyền vào kho PRD.
 
-- **Chat Claude thường:** Claude trả file `.md` để tải về. Làm bước 2 trên github.com, dán tiêu đề và mô tả Claude đã soạn vào khung Commit changes.
-- **Claude Cowork đã nối thư mục kho PRD trên máy:** lần đầu, clone kho bằng GitHub Desktop (**File** › **Clone repository**) rồi nối thư mục đó vào Cowork. Claude ghi file thẳng vào thư mục tính năng. Mở GitHub Desktop, dán tiêu đề và mô tả, bấm **Commit** rồi **Push origin**.
+Có hai cách, chọn một. Cách A không cần cài gì. Cách B cài một lần, những lần sau nhanh hơn vì Claude ghi file thẳng vào thư mục kho trên máy.
+
+**Cách A · Chat Claude thường**
+
+1. Mở một cuộc trò chuyện mới với Claude, trên claude.ai hoặc ứng dụng Claude.
+2. Đính kèm file PRD bản mới; có bản trước thì đính kèm luôn để Claude so. PRD vừa viết ngay trong cuộc trò chuyện đó thì không cần đính kèm.
+3. Dán câu gửi Claude ở cuối mục này, điền tên tính năng, số version và tên thư mục tính năng, rồi gửi.
+4. Claude trả một file `.md` kèm tiêu đề và mô tả điểm đổi. Bấm vào file để tải về máy.
+5. Mở file vừa tải, đọc lại nội dung.
+6. Đưa file lên GitHub, giống bước 2 "Đưa file vào thư mục của tính năng" ở phần **Mỗi lần có PRD bản mới**: trên github.com mở thư mục tính năng, bấm **Add file** › **Upload files**, kéo file vào; ở khung **Commit changes** dán tiêu đề và mô tả Claude đã soạn, bấm **Commit changes**.
+
+**Cách B · Claude Cowork đã nối thư mục kho PRD trên máy**
+
+Cài một lần:
+
+1. Cài GitHub Desktop (tải ở desktop.github.com), mở lên và đăng nhập tài khoản GitHub của bạn.
+2. Trong GitHub Desktop chọn **File** › **Clone repository**, chọn kho PRD, xem ô **Local path** để biết thư mục kho nằm ở đâu trên máy, bấm **Clone**.
+3. Mở ứng dụng Claude trên máy tính, vào **Cowork**, tạo một task mới, bấm **Add folder** và chọn đúng thư mục kho PRD vừa clone.
+
+Mỗi lần có PRD bản mới:
+
+1. Trong GitHub Desktop, chọn kho PRD ở ô **Current Repository**, bấm **Fetch origin**; nút đổi thành **Pull origin** thì bấm tiếp, để thư mục trên máy có bản mới nhất.
+2. Trong task Cowork đã nối thư mục, đính kèm PRD bản mới (hoặc viết PRD ngay trong task), dán câu gửi Claude, điền chỗ trống, rồi gửi.
+3. Claude ghi file vào thư mục tính năng và trả tiêu đề, mô tả điểm đổi. Claude không commit, không push.
+4. Mở GitHub Desktop: file mới hiện ở cột **Changes**. Dán tiêu đề vào ô **Summary**, mô tả vào ô **Description**, bấm **Commit to main**, rồi bấm **Push origin**.
 
 ```
 Chuẩn bị PRD [tên tính năng] bản v[số version] để tôi đẩy lên kho PRD trên GitHub. PRD: [đính kèm file, hoặc bản vừa viết trong chat này]. Bản trước: [đính kèm, hoặc không có].
@@ -28,6 +51,17 @@ Chuẩn bị PRD [tên tính năng] bản v[số version] để tôi đẩy lên
 ```
 
 Sau đó làm tiếp bước 3: lấy dòng "PRD áp dụng" trong tab Releases. Đọc lại file trước khi đẩy: Claude chỉ đổi định dạng; nội dung PRD là của bạn, sai một chữ là Product Design dựng theo chữ sai.
+
+## Khi Product Design cập nhật PRD giúp bạn
+
+Trong lúc dựng thiết kế, Product Design gửi bạn tài liệu Câu hỏi gửi PO; các câu trả lời của bạn có thể làm một số điểm khác với PRD đang áp dụng. Sau khi bạn xác nhận bản thiết kế gửi Engineer là bản chốt, Product Design soạn giúp một bản nháp PRD kế tiếp để PRD khớp với điều bạn đã chốt, và gửi bạn duyệt. Bạn là người duyệt: chưa có lời duyệt bằng chữ của bạn thì bản này chưa vào kho.
+
+- **Bạn nhận hai thứ trong một lần:** bảng các điểm PRD lệch với điều bạn đã chốt, và bản nháp PRD kế tiếp. Mỗi dòng của bảng dẫn mã câu hỏi và ngày bạn trả lời; Product Design không thêm yêu cầu mới.
+- **Việc của bạn:** đọc bảng, ghi Duyệt hoặc sửa từng dòng, bằng chữ (trong tài liệu Câu hỏi gửi PO, email hoặc tin nhắn).
+- **Sau khi bạn duyệt:** Product Design đưa file vào đúng thư mục tính năng của kho. Bạn nhận email của GitHub về Release mới như mọi bản PRD khác.
+- **File mới, bản cũ giữ nguyên:** đầu file có khối Bản cập nhật ngược, ghi người soạn, ngày bạn duyệt và danh sách điểm đổi; số version là số kế tiếp của tính năng, ví dụ v1.27 thành v1.28.
+- **Bạn đang viết dở một bản PRD mới cho cùng tính năng:** báo Product Design, để hai bên không dùng trùng số version; khi đó bạn chỉ cần đưa các điểm trong bảng vào bản của mình.
+- **Muốn Product Design cập nhật trước, bạn xem sau:** nói rõ bằng chữ một lần cho cả dự án; không có lời đồng ý đó thì bản nào cũng chờ bạn duyệt.
 
 ## Quy ước của kho
 
@@ -83,6 +117,7 @@ Góp ý nhắc tới một bản PRD mà dòng "PRD áp dụng" chưa ghi link t
 - Tab **Actions** báo đỏ sau khi đẩy: mở lần chạy đó, dòng lỗi nói rõ lý do (thường là tên thư mục có dấu hoặc khoảng trắng, hay đẩy lại cùng số version với nội dung khác). Sửa rồi đẩy lại.
 - Sau hai phút chưa thấy Release, kể cả khi tab Actions báo xanh: kiểm tên file đã có `-v<số version>` ở cuối chưa và file đã nằm trong thư mục tính năng chưa. Sửa ngay trên github.com: mở file, bấm biểu tượng bút chì (file lớn: nút **…** › **Edit**), ở ô tên file gõ lại đúng tên, kể cả `ten-tinh-nang/` ở đầu, rồi bấm **Commit changes**.
 - Lỡ đẩy nhầm file: đẩy bản đúng với số version cao hơn; không cần xoá Release cũ, ghi một dòng ở ô mô tả là bản nào thay bản nào.
+- GitHub Desktop báo **Can't find** kèm tên kho (chỉ gặp khi bạn dùng Cách B; thường sau khi đổi tài khoản Google Drive hay OneDrive trên máy, hoặc dời thư mục kho): kho trên GitHub không sao, chỉ thư mục trên máy đổi chỗ. Thư mục kho còn trên máy: bấm **Locate…** rồi chọn thư mục đó. Không còn: bấm **Clone Again**, ở ô **Local path** chọn một thư mục trống; hộp báo "This folder contains files" là do thư mục đã có file, đổi tên thư mục cũ rồi chọn lại. Xong, trong Cowork tạo task mới, bấm **Add folder** và chọn lại thư mục kho.
 
 ## Khi bạn nghỉ việc hoặc bàn giao dự án
 
