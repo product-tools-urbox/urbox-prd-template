@@ -54,14 +54,14 @@ Sau đó làm tiếp bước 3: lấy dòng "PRD áp dụng" trong tab Releases.
 
 ## Khi Product Design cập nhật PRD giúp bạn
 
-Trong lúc dựng thiết kế, Product Design gửi bạn tài liệu Câu hỏi gửi PO; các câu trả lời của bạn có thể làm một số điểm khác với PRD đang áp dụng. Sau khi bạn xác nhận bản thiết kế gửi Engineer là bản chốt, Product Design soạn giúp một bản nháp PRD kế tiếp để PRD khớp với điều bạn đã chốt, và gửi bạn duyệt. Bạn là người duyệt: chưa có lời duyệt bằng chữ của bạn thì bản này chưa vào kho.
+Trong lúc dựng thiết kế, bạn trả lời các câu hỏi của Product Design, nên PRD có vài điểm không còn khớp. Bạn không phải tự sửa: nhắn Product Design một câu, Product Design sửa PRD thành bản kế theo đúng điều bạn đã trả lời rồi gửi bạn xem. Bạn vẫn là người quyết nội dung PRD.
 
-- **Bạn nhận hai thứ trong một lần:** bảng các điểm PRD lệch với điều bạn đã chốt, và bản nháp PRD kế tiếp. Mỗi dòng của bảng dẫn mã câu hỏi và ngày bạn trả lời; Product Design không thêm yêu cầu mới.
-- **Việc của bạn:** đọc bảng, ghi Duyệt hoặc sửa từng dòng, bằng chữ (trong tài liệu Câu hỏi gửi PO, email hoặc tin nhắn).
-- **Sau khi bạn duyệt:** Product Design đưa file vào đúng thư mục tính năng của kho. Bạn nhận email của GitHub về Release mới như mọi bản PRD khác.
-- **File mới, bản cũ giữ nguyên:** đầu file có khối Bản cập nhật ngược, ghi người soạn, ngày bạn duyệt và danh sách điểm đổi; số version là số kế tiếp của tính năng, ví dụ v1.27 thành v1.28.
+- **Bạn nhận ba thứ trong một lần:** PRD bản kế, bảng các điểm đã đổi, và danh sách câu cần bạn xem. Mỗi dòng của bảng dẫn mã câu hỏi và ngày bạn trả lời; Product Design không thêm yêu cầu mới.
+- **Việc của bạn:** lướt bảng điểm đổi, trả lời danh sách câu cần xem. Không phải duyệt từng dòng. Chỗ nào sai thì nhắn số version và nội dung sai, Product Design sửa lại.
+- **Bản kế nằm ở đâu:** PRD của bạn có kho GitHub thì Product Design đưa file vào đúng thư mục tính năng, bạn nhận email về Release mới. PRD nằm trên Notion, Drive hay Jira thì bạn nhận file và tự lưu vào chỗ đó.
+- **File mới, bản cũ giữ nguyên:** lịch sử phiên bản có thêm một dòng ghi người soạn, ngày và các câu đã dùng, kèm chữ "PO chưa xác nhận". Dòng chữ này được gỡ khi bạn lưu bản kế hoặc nhắn đã xem. Số version là số kế tiếp của bạn, ví dụ v1.27 thành v1.28.
 - **Bạn đang viết dở một bản PRD mới cho cùng tính năng:** báo Product Design, để hai bên không dùng trùng số version; khi đó bạn chỉ cần đưa các điểm trong bảng vào bản của mình.
-- **Muốn Product Design cập nhật trước, bạn xem sau:** nói rõ bằng chữ một lần cho cả dự án; không có lời đồng ý đó thì bản nào cũng chờ bạn duyệt.
+- **Muốn xem trước khi bản kế vào kho:** nói với Product Design một câu; bản đó sẽ là bản nháp chờ bạn duyệt bằng chữ.
 
 ## Quy ước của kho
 
@@ -117,7 +117,8 @@ Góp ý nhắc tới một bản PRD mà dòng "PRD áp dụng" chưa ghi link t
 - Tab **Actions** báo đỏ sau khi đẩy: mở lần chạy đó, dòng lỗi nói rõ lý do (thường là tên thư mục có dấu hoặc khoảng trắng, hay đẩy lại cùng số version với nội dung khác). Sửa rồi đẩy lại.
 - Sau hai phút chưa thấy Release, kể cả khi tab Actions báo xanh: kiểm tên file đã có `-v<số version>` ở cuối chưa và file đã nằm trong thư mục tính năng chưa. Sửa ngay trên github.com: mở file, bấm biểu tượng bút chì (file lớn: nút **…** › **Edit**), ở ô tên file gõ lại đúng tên, kể cả `ten-tinh-nang/` ở đầu, rồi bấm **Commit changes**.
 - Lỡ đẩy nhầm file: đẩy bản đúng với số version cao hơn; không cần xoá Release cũ, ghi một dòng ở ô mô tả là bản nào thay bản nào.
-- GitHub Desktop báo **Can't find** kèm tên kho (chỉ gặp khi bạn dùng Cách B; thường sau khi đổi tài khoản Google Drive hay OneDrive trên máy, hoặc dời thư mục kho): kho trên GitHub không sao, chỉ thư mục trên máy đổi chỗ. Thư mục kho còn trên máy: bấm **Locate…** rồi chọn thư mục đó. Không còn: bấm **Clone Again**, ở ô **Local path** chọn một thư mục trống; hộp báo "This folder contains files" là do thư mục đã có file, đổi tên thư mục cũ rồi chọn lại. Xong, trong Cowork tạo task mới, bấm **Add folder** và chọn lại thư mục kho.
+- GitHub Desktop báo **Can't find** kèm tên kho (chỉ gặp khi bạn dùng Cách B; thường sau khi đổi tài khoản Google Drive hay OneDrive trên máy, chuyển sang Dropbox, hoặc dời thư mục kho): kho trên GitHub không sao, chỉ thư mục trên máy đổi chỗ. Thư mục kho còn trên máy: bấm **Locate…** rồi chọn thư mục đó. Không còn: bấm **Clone Again**, ở ô **Local path** chọn một thư mục trống; hộp báo "This folder contains files" là do thư mục đã có file, đổi tên thư mục cũ rồi chọn lại. Xong, trong Cowork bấm **Add folder** và chọn thư mục kho ở chỗ mới (task đang mở dùng tiếp được).
+- Bạn chuyển thư mục kho sang chỗ khác (ví dụ từ Google Drive sang Dropbox) mà GitHub Desktop không báo gì (chỉ gặp khi bạn dùng Cách B): thư mục cũ vẫn còn trên máy và GitHub Desktop đang mở bản cũ. Bấm chuột phải vào tên kho, chọn **Show in Finder** để xem. Đúng là chỗ cũ: bấm chuột phải, chọn **Remove…**, không tick ô **Also move this repository to Trash**; rồi chọn File › **Add Local Repository** và chọn thư mục kho ở chỗ mới. Đợi dịch vụ lưu trữ đồng bộ xong rồi mới mở GitHub Desktop. Xong, trong Cowork bấm **Add folder** và chọn thư mục kho ở chỗ mới.
 
 ## Khi bạn nghỉ việc hoặc bàn giao dự án
 
